@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Study Flow (Flask)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/StudyFlow/app.py", "cwd": "${workspaceFolder}/StudyFlow", "console": "integratedTerminal" }
+  ]
+}

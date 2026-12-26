@@ -1,0 +1,2 @@
+Swagger UI is distributed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Copyright SmartBear Software and Swagger UI contributors.
+The bundled files originate from the installed Flasgger package's UI3 assets. Upstream: https://github.com/swagger-api/swagger-ui.

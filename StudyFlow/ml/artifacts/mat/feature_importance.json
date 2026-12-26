@@ -1,0 +1,11 @@
+{
+  "numeric__G1": 0.004917941256737716,
+  "numeric__G2": 0.8726507498142291,
+  "numeric__studytime": 0.01067009906228728,
+  "numeric__failures": 0.0025561044966121616,
+  "numeric__absences": 0.10916535880062458,
+  "category__higher_no": 0.0,
+  "category__higher_yes": 0.0,
+  "category__internet_no": 1.3699461946341241e-05,
+  "category__internet_yes": 2.604710756278066e-05
+}

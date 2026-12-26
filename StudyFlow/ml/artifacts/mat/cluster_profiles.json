@@ -1,0 +1,32 @@
+[
+  {
+    "id": 0,
+    "count": 57,
+    "mean_G2": 12.543859649122806,
+    "label": "Consistent builders"
+  },
+  {
+    "id": 1,
+    "count": 92,
+    "mean_G2": 13.83695652173913,
+    "label": "Consistent builders"
+  },
+  {
+    "id": 2,
+    "count": 25,
+    "mean_G2": 6.28,
+    "label": "Needs support"
+  },
+  {
+    "id": 3,
+    "count": 99,
+    "mean_G2": 7.898989898989899,
+    "label": "Needs support"
+  },
+  {
+    "id": 4,
+    "count": 43,
+    "mean_G2": 10.627906976744185,
+    "label": "Consistent builders"
+  }
+]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.db.secret
+*.db-wal
+*.db-shm
+ml/artifacts/custom/
+.DS_Store
+
+# Local private student data and credentials
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+StudyFlow/ml/data/upload-*.csv
