@@ -1,0 +1,11 @@
+.venv/
+.vercel/
+**/__pycache__/
+**/*.db
+**/*.db-*
+**/*.db.secret
+**/*.sqlite
+**/*.sqlite3
+**/.env*
+StudyFlow/ml/artifacts/custom/
+StudyFlow/ml/data/upload-*.csv

@@ -1,8 +1,9 @@
 """StudyFlow local learning dashboard. Run python app.py."""
 import os,sqlite3,datetime as dt,secrets,math,csv,io,json,threading,uuid
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
-from flask import Flask,g,request,jsonify,send_from_directory,Response
+from flask import Flask,g,request,jsonify,render_template,send_from_directory,Response
 from werkzeug.security import generate_password_hash,check_password_hash
 from services.auth_service import token,authenticate
 from services.recommender import seed,ranked,generate
@@ -10,8 +11,22 @@ from services.email_service import preview
 from services.export_service import csv_report,pdf_report
 from ml.predict import predict,load
 BASE=Path(__file__).resolve().parent
-app=Flask(__name__,static_folder=str(BASE/'static'))
-app.config.update(MAX_CONTENT_LENGTH=5*1024*1024,DB=os.getenv('STUDYFLOW_DB',str(BASE/'studyflow.db')))
+PUBLIC_DEMO = os.environ.get('STUDYFLOW_PUBLIC_DEMO') == '1'
+app = Flask(__name__, static_folder=str(BASE/'static'), template_folder=str(BASE))
+if PUBLIC_DEMO:
+    demo_directory = TemporaryDirectory(prefix='studyflow-')
+    database_path = str(Path(demo_directory.name) / 'demo.db')
+else:
+    database_path = os.getenv('STUDYFLOW_DB', str(BASE/'studyflow.db'))
+app.config.update(MAX_CONTENT_LENGTH=5*1024*1024, DB=database_path)
+
+PUBLIC_DEMO_ROLES = {'Bearer public-student': 'student', 'Bearer public-mentor': 'mentor'}
+PUBLIC_DEMO_ENDPOINTS = {
+    ('GET', 'health'), ('POST', 'demo'), ('GET', 'overview'),
+    ('GET', 'student_detail'), ('GET', 'model_lab'), ('GET', 'resources'),
+    ('GET', 'tasks'), ('GET', 'export_csv'), ('GET', 'export_pdf'),
+    ('POST', 'prediction'), ('POST', 'campus'),
+}
 def private_key():
     p=Path(app.config['DB']+'.secret')
     if not p.exists():
@@ -19,10 +34,17 @@ def private_key():
         try:p.chmod(0o600)
         except OSError:pass
     return p.read_text().strip()
-SECRET=private_key()
+SECRET = None if PUBLIC_DEMO else private_key()
 def today():return dt.datetime.now(ZoneInfo('Asia/Kolkata')).date()
-def connect():
-    c=sqlite3.connect(app.config['DB'],timeout=15);c.row_factory=sqlite3.Row;c.execute('pragma foreign_keys=ON');return c
+def connect(*, initializing=False):
+    path = app.config['DB']
+    if PUBLIC_DEMO and not initializing:
+        connection = sqlite3.connect(Path(path).as_uri() + '?mode=ro', uri=True, timeout=15)
+    else:
+        connection = sqlite3.connect(path, timeout=15)
+    connection.row_factory = sqlite3.Row
+    connection.execute('pragma foreign_keys=ON')
+    return connection
 def db():
     if 'db' not in g:g.db=connect()
     return g.db
@@ -31,7 +53,7 @@ def close(_):
     if 'db' in g:g.db.close()
 def migrate():
     fresh=not Path(app.config['DB']).exists()
-    c=connect()
+    c=connect(initializing=True)
     c.executescript("""
     create table if not exists students(id integer primary key,name text,program text,semester text,exam_date text,is_demo integer default 0);
     create table if not exists assessments(id integer primary key,student_id integer references students(id) on delete cascade,subject text,topic text,score real,max_score real,study_minutes real,assessment_date text);
@@ -48,11 +70,15 @@ def migrate():
             if name not in existing:c.execute(f'alter table {table} add column {name} {typ}')
     for role in ('mentor','student'):
         if c.execute('select 1 from users where email=?',(role+'@demo.local',)).fetchone():continue
-        c.execute('insert or ignore into users(email,password_hash,full_name,role,is_verified,is_demo) values(?,?,?,?,1,1)',(role+'@demo.local',generate_password_hash(secrets.token_hex(16),method='pbkdf2:sha256:600000'),role.title()+' Demo',role))
+        password_hash = '!' if PUBLIC_DEMO else generate_password_hash(secrets.token_hex(16), method='pbkdf2:sha256:600000')
+        c.execute('insert or ignore into users(email,password_hash,full_name,role,is_verified,is_demo) values(?,?,?,?,1,1)',(role+'@demo.local',password_hash,role.title()+' Demo',role))
     if fresh:
         # Only create fictional demo profiles for a new database.
+        sample_marks = [('Python','Loops',8),('DBMS','SQL Joins',9)]
+        if PUBLIC_DEMO:
+            sample_marks.append(('Python','Functions',9))
         for i,(name,program,semester,marks) in enumerate([
-            ('Riya Sharma','B.Tech CSE','3',[('Python','Loops',8),('DBMS','SQL Joins',9)]),
+            ('Riya Sharma','B.Tech CSE','3',sample_marks),
             ('Aman Verma','B.Tech CSE','3',[('Data Structures','Arrays',5),('Python','Loops',6)]),
             ('Neha Gupta','B.Tech CSE','5',[('Java','OOP',8),('DBMS','Transactions',5)])]):
             ident=c.execute('insert into students(name,program,semester,exam_date,is_demo,attendance_pct,study_hours_per_week,past_failures) values(?,?,?,?,1,?,?,?)',(name,program,semester,(today()+dt.timedelta(days=30+i*7)).isoformat(),85,4,0)).lastrowid
@@ -86,6 +112,18 @@ def invalid(e):return jsonify(error=str(e)),400
 def large(e):return jsonify(error='Upload too large'),413
 @app.before_request
 def protect():
+    if PUBLIC_DEMO and request.path.startswith('/api/'):
+        method = 'GET' if request.method == 'HEAD' else request.method
+        if (method, request.endpoint) not in PUBLIC_DEMO_ENDPOINTS:
+            return jsonify(error='This action is unavailable in the public demo.'),403
+        if request.endpoint in ('health', 'demo'):
+            return
+        # These public selectors only grant access to seeded, read-only demo data.
+        role = PUBLIC_DEMO_ROLES.get(request.headers.get('Authorization'))
+        g.user = db().execute('select * from users where role=? and is_demo=1', (role,)).fetchone()
+        if not g.user:
+            return jsonify(error='Open a student or mentor demo first.'),401
+        return
     if not request.path.startswith('/api/') or request.path in ('/api/login','/api/register','/api/demo','/api/verify','/api/health','/api/openapi.json'):return
     g.user=authenticate(SECRET,db())
     if not g.user or not g.user['is_verified']:return jsonify(error='Sign in with a verified account'),401
@@ -103,9 +141,11 @@ def student(sid):
     return dict(r)
 def assessments(sid):
     student(sid);return [dict(r) for r in db().execute('select * from assessments where student_id=? order by assessment_date,id',(sid,))]
-def user_result(u):return dict(token=token(u,SECRET),user=dict(id=u['id'],name=u['full_name'],role=u['role'],demo=bool(u['is_demo'])))
+def user_result(u):
+    session_token = 'public-' + u['role'] if PUBLIC_DEMO else token(u, SECRET)
+    return dict(token=session_token,user=dict(id=u['id'],name=u['full_name'],role=u['role'],demo=bool(u['is_demo'])))
 @app.get('/')
-def index():return send_from_directory(BASE,'index.html')
+def index():return render_template('index.html', public_demo=PUBLIC_DEMO)
 @app.get('/api/health')
 def health():return jsonify(status='ok',date=today().isoformat())
 @app.post('/api/demo')
@@ -156,7 +196,7 @@ def campus(sid):
     if hours is None or s['past_failures'] is None:raise ValueError('Set study hours and past failures in student profile')
     values=dict(G1=20*rows[-2]['score']/rows[-2]['max_score'],G2=20*rows[-1]['score']/rows[-1]['max_score'],studytime=1 if hours<2 else 2 if hours<5 else 3 if hours<=10 else 4,failures=s['past_failures'])
     result=predict('mat',values);result['expected_score']*=5;result['scope']='Exploratory UCI transfer; not validated for campus courses. Other features use UCI training defaults.'
-    if body().get('save') is True:
+    if not PUBLIC_DEMO and body().get('save') is True:
         db().execute('insert into predictions(student_id,model_name,predicted_score,risk_probability,risk_level,cluster_id,top_factors_json) values(?,?,?,?,?,?,?)',(sid,'UCI exploratory transfer',result['expected_score'],result['risk_probability'],'Needs support' if result['at_risk'] else 'On track',result['cluster'],json.dumps(result['factors'])));db().commit()
     return jsonify(result)
 def student_fields(d):
@@ -168,7 +208,7 @@ def add_student():
 @app.route('/api/students/<int:sid>',methods=['GET','PUT','DELETE'])
 def student_detail(sid):
     s=student(sid)
-    if request.method=='GET':
+    if request.method in ('GET', 'HEAD'):
         weak,rs=ranked(db(),sid);return jsonify(student=summarize(s),assessments=assessments(sid),weak=weak,resources=rs[:7])
     mentor()
     if request.method=='PUT':db().execute('update students set name=?,program=?,semester=?,exam_date=?,email=?,attendance_pct=?,study_hours_per_week=?,past_failures=? where id=?',(*student_fields(body()),sid))
@@ -223,6 +263,11 @@ def resources():return jsonify([dict(r) for r in db().execute('select * from lea
 @app.route('/api/tasks/<int:sid>',methods=['GET','POST'])
 def tasks(sid):
     student(sid)
+    if PUBLIC_DEMO:
+        return jsonify([
+            dict(id=index, title=task[4], scheduled_date=task[6], is_completed=False)
+            for index, task in enumerate(generate(db(), sid, today()), start=1)
+        ])
     if request.method=='POST':
         for t in generate(db(),sid,today()):db().execute('insert or ignore into study_tasks(student_id,subject,topic,resource_id,title,description,scheduled_date,duration_mins,priority) values(?,?,?,?,?,?,?,?,?)',t)
         db().commit()
@@ -328,9 +373,13 @@ def openapi():
             item[m.lower()]=op
     return jsonify(openapi='3.0.3',info={'title':'StudyFlow','version':'2.0'},paths=paths,components={'securitySchemes':{'bearerAuth':{'type':'http','scheme':'bearer','bearerFormat':'JWT'}}})
 @app.get('/apidocs')
-def docs():return send_from_directory(BASE,'swagger.html')
+def docs():
+    if PUBLIC_DEMO:
+        return '',404
+    return send_from_directory(BASE,'swagger.html')
 if __name__=='__main__':
-    print('StudyFlow: http://127.0.0.1:8765 | Local mentor setup code: '+SECRET[:16],flush=True)
+    setup = '' if PUBLIC_DEMO else ' | Local mentor setup code: ' + SECRET[:16]
+    print('StudyFlow: http://127.0.0.1:8765' + setup,flush=True)
     if os.getenv('AUTO_OPEN_BROWSER')=='1':
         import webbrowser;threading.Timer(.8,lambda:webbrowser.open('http://127.0.0.1:8765')).start()
     app.run(host='127.0.0.1',port=int(os.getenv('PORT','8765')),debug=False,use_reloader=False)

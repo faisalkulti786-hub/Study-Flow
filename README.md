@@ -13,6 +13,10 @@ Linux: python3 -m venv .venv; . .venv/bin/activate; pip install -r StudyFlow/req
 Use Ctrl+C to stop. Port 8765. Browser auto-opens only when AUTO_OPEN_BROWSER=1. PORT can override. App binds loopback by default.
 API docs http://127.0.0.1:8765/apidocs (local Swagger UI, route schema with representative request examples). Use Authorize with JWT from /api/demo or /api/login.
 
+## Deploy the public demo to Vercel
+
+Import this repository in Vercel with the repository root as the Root Directory and Flask as the framework. The root `app.py` starts a public demo with fictional student records. Visitors can explore both dashboards, use the focus timer, and try the trained predictors. The hosted demo uses read-only records and does not accept account registration, personal data, or uploads.
+
 ## ML
 Original UCI CSVs only used for initial fit. Run from the inner StudyFlow directory:
     python -m ml.train

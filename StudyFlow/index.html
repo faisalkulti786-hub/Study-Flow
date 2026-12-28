@@ -1,5 +1,78 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyFlow — Learning intelligence</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/home-enhancements.css"></head><body>
-<div id="progress"></div><div id="toast" role="status"></div>
-<section id="welcome" class="entry"><div class="entrycopy"><div class="brand"><span class="mark">S</span> StudyFlow</div><div class="eyebrow">LEARNING INTELLIGENCE</div><h1>Find your<br><em>next step.</em></h1><p>Understand academic progress, explore real model predictions and make the next study session count.</p><div class="actions"><button data-demo="student" class="primary">Try student demo →</button><button data-demo="mentor">Try mentor demo</button></div><div class="signal"><span class="dot"></span> UCI-trained models · private local workspace</div></div><div class="auth card"><h2 id="authTitle">Welcome back</h2><p class="muted">Sign in to your study workspace.</p><form id="authForm"><label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><div id="registerFields" hidden><label>Name<input name="name"></label><label>Role<select name="role"><option>student</option><option>mentor</option></select></label><label>Mentor setup code (printed in Terminal)<input name="setup_code"></label></div><button class="primary wide" id="authSubmit">Sign in</button></form><button class="link" id="toggleRegister">Create account</button><div id="verification"></div></div></section>
-<div id="workspace" hidden><aside><div class="brand"><span class="mark">S</span> <span>StudyFlow</span></div><div class="navgroup">WORKSPACE</div><nav id="nav"></nav><div class="sidebottom"><button id="theme">☀ Theme</button><button id="logout">↪ Sign out</button></div></aside><main><header><div><span class="eyebrow" id="role"></span><h2 id="pageTitle">Overview</h2></div><div class="header-actions"><button id="timerBtn">◷ Focus 25:00</button><button id="refresh">↻</button><span class="avatar" id="avatar">S</span></div></header><div id="content"></div><footer>StudyFlow · UCI Student Performance, Paulo Cortez (2008), <a href="https://doi.org/10.24432/C5TG7T" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Local educational prototype</footer></main></div>
-<dialog id="modal"><button id="closeModal" class="close" aria-label="Close">×</button><div id="modalBody"></div></dialog><script type="module" src="/static/app.js"></script><script type="module" src="/static/home-enhancements.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark" data-public-demo="{{ 'true' if public_demo else 'false' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StudyFlow — Learning intelligence</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/home-enhancements.css">
+</head>
+<body>
+  <div id="progress"></div>
+  <div id="toast" role="status"></div>
+  <section id="welcome" class="entry">
+    <div class="entrycopy">
+      <div class="brand"><span class="mark">S</span> StudyFlow</div>
+      <div class="eyebrow">LEARNING INTELLIGENCE</div>
+      <h1>Find your<br><em>next step.</em></h1>
+      <p>Understand academic progress, explore real model predictions and make the next study session count.</p>
+      <div class="actions">
+        <button data-demo="student" class="primary">Try student demo →</button>
+        <button data-demo="mentor">Try mentor demo</button>
+      </div>
+      <div class="signal"><span class="dot"></span> UCI-trained models · {{ 'fictional sample data' if public_demo else 'private local workspace' }}</div>
+    </div>
+    <div class="auth card">
+      {% if public_demo %}
+      <h2>Explore StudyFlow</h2>
+      <p>Choose the student demo for an individual dashboard or the mentor demo to explore a sample cohort.</p>
+      <p class="muted">Both demos use fictional learner records. Try a focus session, generate a prediction, or explore a sample study plan.</p>
+      {% else %}
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="muted">Sign in to your study workspace.</p>
+      <form id="authForm">
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <div id="registerFields" hidden>
+          <label>Name<input name="name"></label>
+          <label>Role<select name="role"><option>student</option><option>mentor</option></select></label>
+          <label>Mentor setup code (printed in Terminal)<input name="setup_code"></label>
+        </div>
+        <button class="primary wide" id="authSubmit">Sign in</button>
+      </form>
+      <button class="link" id="toggleRegister">Create account</button>
+      <div id="verification"></div>
+      {% endif %}
+    </div>
+  </section>
+  <div id="workspace" hidden>
+    <aside>
+      <div class="brand"><span class="mark">S</span> <span>StudyFlow</span></div>
+      <div class="navgroup">WORKSPACE</div>
+      <nav id="nav"></nav>
+      <div class="sidebottom">
+        <button id="theme">☀ Theme</button>
+        <button id="logout">{{ '↪ Exit demo' if public_demo else '↪ Sign out' }}</button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div><span class="eyebrow" id="role"></span><h2 id="pageTitle">Overview</h2></div>
+        <div class="header-actions">
+          <button id="timerBtn">◷ Focus 25:00</button>
+          <button id="refresh">↻</button>
+          <span class="avatar" id="avatar">S</span>
+        </div>
+      </header>
+      <div id="content"></div>
+      <footer>StudyFlow · UCI Student Performance, Paulo Cortez (2008), <a href="https://doi.org/10.24432/C5TG7T" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · {{ 'Public demo' if public_demo else 'Local educational prototype' }}</footer>
+    </main>
+  </div>
+  <dialog id="modal">
+    <button id="closeModal" class="close" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </dialog>
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/home-enhancements.js"></script>
+</body>
+</html>
