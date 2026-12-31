@@ -1,37 +1,47 @@
-# StudyFlow Pro — local learning intelligence
+# StudyFlow Pro — AI-Based Student Performance Prediction & Personalized Learning
 
-## Run on Mac
-1. Extract StudyFlow-Pro.zip into a new folder (do not overwrite original StudyFlow).
-2. Open Terminal in StudyFlow-Pro and run `bash Start.command`.
-3. Open http://127.0.0.1:8765. Choose Student or Mentor demo. Terminal displays a private local mentor setup code. For local mentor access, select Create account, role mentor, a unique email/password and that code; click Verify locally, then sign in. The demo account only shows sample profiles.
+End-to-end learning intelligence system: **Predict → Cluster → Recommend → Alert**.
 
-Mac startup can reuse an existing StudyFlow Python environment if compatible. Otherwise it creates a virtual environment and installs requirements. Python 3.9–3.12 (3.11 recommended), internet for first installation, and XGBoost's OpenMP runtime are required. On macOS, install libomp with Homebrew if XGBoost reports a missing libomp library.
+## Implemented Blueprint Scope
+1. **Student Registration & Academic Data Collection**: Role-based JWT auth (`student` / `mentor`), academic profile intake (program, semester, attendance %, study hours, exam date, past failures), single & bulk CSV learner import, and assessment logging.
+2. **Data Preprocessing, EDA & Feature Selection**: Leakage-free `ColumnTransformer` preprocessing, Exploratory Data Analysis (`/api/eda`) with grade distributions and feature correlation/selection signals, and automatic schema mapping for both **UCI Student Performance** and **Kaggle Education CSV** datasets.
+3. **ML Core**: Decision Tree, Random Forest, and XGBoost (expected exam score regression + at-risk classification) plus K-Means learning profile clustering and 2D PCA projection (`/api/predict`, `/api/model-lab`, `/api/campus/<sid>`, `/api/batch`, `/api/retrain`).
+4. **Weak Subject Detection & Explainable Resource Recommendations**: Exam-urgency and trend-weighted weak topic detection, explainable resource ranking (`match_score` + `match_reason`) across 40 curated references, and refreshable 7-day spaced-repetition improvement plans (`/api/recommend/<sid>`, `/api/tasks/<sid>`).
+5. **Student Dashboard & Teacher Analytics**: Predicted exam scores, risk badges, cohort K-Means profile distribution, Focus Studio Pomodoro timer (dark & light themes), PDF improvement reports, and formula-safe CSV cohort exports.
+6. **Automated Email Intervention Loop & Guardrails**: Real SMTP delivery (via `SMTP_*` env vars) with safe local HTML preview fallback, all 5 templates (`onboarding` with clickable verification link, `at_risk`, `weekly_digest`, `post_test` auto re-evaluation, `reminder`, and `batch_summary`), 7-day non-spam cooldown, field-level record encryption at rest (`enc:v1`), and SQLite (WAL) / PostgreSQL (`DATABASE_URL`) support.
 
-## Windows / Linux / VS Code
-Windows: install Python 3.11, extract, double-click run.bat; browser opens. Visual Studio solution and Python project remain available. VS Code: select the virtual environment interpreter and run existing launch config.
-Linux: python3 -m venv .venv; . .venv/bin/activate; pip install -r StudyFlow/requirements.txt; python StudyFlow/app.py.
-Use Ctrl+C to stop. Port 8765. Browser auto-opens only when AUTO_OPEN_BROWSER=1. PORT can override. App binds loopback by default.
-API docs http://127.0.0.1:8765/apidocs (local Swagger UI, route schema with representative request examples). Use Authorize with JWT from /api/demo or /api/login.
+## Run Locally
+### macOS
+```bash
+bash Start.command
+```
+Open http://127.0.0.1:8765. Terminal displays the derived local mentor setup code (independent of the JWT signing key).
 
-## Deploy the public demo to Vercel
+### Windows / Linux / VS Code
+- **Windows**: Install Python 3.11 and double-click `run.bat`.
+- **Linux**:
+  ```bash
+  python3 -m venv .venv
+  . .venv/bin/activate
+  pip install -r StudyFlow/requirements.txt
+  python StudyFlow/app.py
+  ```
+- **API Docs**: http://127.0.0.1:8765/apidocs (OpenAPI 3.0.3 Swagger UI).
 
-Import this repository in Vercel with the repository root as the Root Directory and Flask as the framework. The root `app.py` starts a public demo with fictional student records. Visitors can explore both dashboards, use the focus timer, and try the trained predictors. The hosted demo uses read-only records and does not accept account registration, personal data, or uploads.
+## Optional External Services (see `.env.example`)
+- **PostgreSQL**: Install `psycopg2-binary` and set `DATABASE_URL=postgresql://...` (defaults to local SQLite in WAL mode if unset).
+- **Live SMTP Email**: Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (defaults to safe local HTML preview mode if unset). Set `ENABLE_EMAIL_SCHEDULER=1` for daily background digest runs.
+- **Kaggle Education Datasets**: Download any Kaggle education CSV (e.g. *Students Performance in Exams* or *Student Performance Factors*) and upload it in **Model Lab → UCI / Kaggle Education CSV retraining**.
 
-## ML
-Original UCI CSVs only used for initial fit. Run from the inner StudyFlow directory:
-    python -m ml.train
-Two independent 80/20 stratified splits, train-fold preprocessing/CV, Decision Tree, Random Forest, XGBoost; three-fold depth grid searches. K-Means selects k with silhouette, and PCA is fit on training rows. Artifacts include .joblib bundles and individual models, scaler/encoder, metrics, importance, profiles. G1/G2 are 0–20; absences timing is uncertain in the original data, and should not be used as an early-term model without separate validation. Risk = G3 below 10; class score is not calibrated. Counterfactual replacement explanations are nonadditive, not SHAP or causes. See Model Lab for exact scores and G2 baseline.
-Custom CSV requires UCI-compatible input columns and G3 labels; limited aliases accepted; no arbitrary Kaggle mapping. At least 80 records and 12 in each class. Retraining from a verified local mentor is a background job, stored separately under Custom. It does not replace the original models automatically. Never load untrusted joblib files.
-Campus uses UCI transfer only for a selected subject with two assessment grades and recorded weekly study hours/failures. The report distinguishes exploratory estimates from observed assessment means. No campus-labelled training data, so campus predictions, probabilities and clusters are NOT independently validated. Use for supportive demo only, not grading, discipline or eligibility.
+## Retraining & Verification
+From inside `StudyFlow/`:
+```bash
+python -m ml.train        # Refit UCI mat & por artifacts with EDA & distinct cluster labels
+python verify_models.py   # Verify held-out predictions against stored metrics
+python tests.py           # Full regression suite on a disposable DB
+```
 
-## Data and features
-The original private database was migrated locally and preserved. Git ignores local databases and credentials. Fresh clones initialize fictional demo profiles. Keep personal databases private. Future startup creates a local signing secret next to DB; do not share it. Study tasks persist in SQLite; demo cohort records shared within the local demo instance. Auth uses password hashing, JWTs, basic role checks and local verification. Do not deploy publicly as-is. API validates scores and dates. CSV import supports named headers with preview/confirm. PDF/CSV downloads, 40 reference entries, study plans, model charts and UCI counterfactual explanations work through APIs. Email is a safe HTML preview/audit log with cooldown; no actual SMTP delivery or scheduling. Custom and campus estimates are opt-in. Batch forecast job saves exploratory outputs to SQLite.
-Resource entries are curated subject-level reference links with topic labels, not independently verified deep links for each topic.
+## Public Demo on Vercel
+Root [app.py](app.py) launches with `STUDYFLOW_PUBLIC_DEMO=1` using an ephemeral read-only SQLite database, fictional learners, and an explicit read/predict allowlist.
 
-## Verification
-Run from inner folder: python tests.py (disposable DB; custom artifact written during test). This exercises login/verification, visibility, CRUD, tasks, model calls, exports, imports, cooldown, retraining and preserved record. node --check static/app.js validates JavaScript syntax. browser_test.cjs plus browser_bridge.py provide an optional Playwright exercise using real Flask test-client responses routed into Chromium. Install Playwright separately and run `npx playwright install chromium` before `node browser_test.cjs`; use PYTHON to point to the correct virtualenv. Actual live HTTP server and Chromium launch were blocked inside the development sandbox, so desktop/mobile visual checks remain unverified. Windows and Linux startup instructions were not executed here.
-
-## Scope still outstanding
-Production hardening, SQLAlchemy/PostgreSQL migration, full OpenAPI request schemas, live SMTP, timed intervention scheduler, campus-labelled training, all UCI demographic features, a general Kaggle schema mapper, browser-based visual regression, detailed trend/streak/mentor cluster interaction, resource bookmarks, automatic model promotion and a full advanced motion library. This is a working local prototype with verified core APIs, not a production release.
-
-Dataset: Paulo Cortez, Student Performance (2008), UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Original CSVs unchanged; derived models and metrics generated locally.
+Dataset: Paulo Cortez, Student Performance (2008), UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T (CC BY 4.0).

@@ -11,11 +11,219 @@
     "higher",
     "internet"
   ],
+  "source_schema": "UCI Student Performance schema",
+  "column_mapping": {
+    "G1": "G1",
+    "G2": "G2",
+    "studytime": "studytime",
+    "failures": "failures",
+    "absences": "absences",
+    "higher": "higher",
+    "internet": "internet",
+    "G3": "G3"
+  },
+  "eda": {
+    "rows": 395,
+    "features": [
+      "G1",
+      "G2",
+      "studytime",
+      "failures",
+      "absences",
+      "higher",
+      "internet"
+    ],
+    "source_schema": "UCI Student Performance schema",
+    "column_mapping": {
+      "G1": "G1",
+      "G2": "G2",
+      "studytime": "studytime",
+      "failures": "failures",
+      "absences": "absences",
+      "higher": "higher",
+      "internet": "internet",
+      "G3": "G3"
+    },
+    "missing_total": 0,
+    "risk_balance": {
+      "at_risk_count": 130,
+      "on_track_count": 265,
+      "at_risk_pct": 32.9
+    },
+    "numeric_stats": [
+      {
+        "feature": "G1",
+        "missing": 0,
+        "mean": 10.91,
+        "std": 3.32,
+        "min": 3.0,
+        "median": 11.0,
+        "max": 19.0,
+        "corr_with_G3": 0.801
+      },
+      {
+        "feature": "G2",
+        "missing": 0,
+        "mean": 10.71,
+        "std": 3.76,
+        "min": 0.0,
+        "median": 11.0,
+        "max": 19.0,
+        "corr_with_G3": 0.905
+      },
+      {
+        "feature": "studytime",
+        "missing": 0,
+        "mean": 2.04,
+        "std": 0.84,
+        "min": 1.0,
+        "median": 2.0,
+        "max": 4.0,
+        "corr_with_G3": 0.098
+      },
+      {
+        "feature": "failures",
+        "missing": 0,
+        "mean": 0.33,
+        "std": 0.74,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 3.0,
+        "corr_with_G3": -0.36
+      },
+      {
+        "feature": "absences",
+        "missing": 0,
+        "mean": 5.71,
+        "std": 8.0,
+        "min": 0.0,
+        "median": 4.0,
+        "max": 75.0,
+        "corr_with_G3": 0.034
+      },
+      {
+        "feature": "G3",
+        "missing": 0,
+        "mean": 10.42,
+        "std": 4.58,
+        "min": 0.0,
+        "median": 11.0,
+        "max": 20.0,
+        "corr_with_G3": 1.0
+      }
+    ],
+    "grade_distribution": [
+      {
+        "bucket": "0\u20134",
+        "G1": 2,
+        "G2": 14,
+        "G3": 39
+      },
+      {
+        "bucket": "5\u20139 (At Risk)",
+        "G1": 140,
+        "G2": 132,
+        "G3": 91
+      },
+      {
+        "bucket": "10\u201313",
+        "G1": 158,
+        "G2": 159,
+        "G3": 165
+      },
+      {
+        "bucket": "14\u201316",
+        "G1": 76,
+        "G2": 70,
+        "G3": 76
+      },
+      {
+        "bucket": "17\u201320",
+        "G1": 19,
+        "G2": 20,
+        "G3": 24
+      }
+    ],
+    "categorical_breakdown": {
+      "higher": [
+        {
+          "value": "no",
+          "count": 20,
+          "mean_G3": 6.8,
+          "risk_rate": 65.0
+        },
+        {
+          "value": "yes",
+          "count": 375,
+          "mean_G3": 10.61,
+          "risk_rate": 31.2
+        }
+      ],
+      "internet": [
+        {
+          "value": "no",
+          "count": 66,
+          "mean_G3": 9.41,
+          "risk_rate": 39.4
+        },
+        {
+          "value": "yes",
+          "count": 329,
+          "mean_G3": 10.62,
+          "risk_rate": 31.6
+        }
+      ]
+    },
+    "feature_selection": [
+      {
+        "feature": "G2",
+        "type": "numeric",
+        "score": 0.905,
+        "signal": "r = +0.905 with final grade G3"
+      },
+      {
+        "feature": "G1",
+        "type": "numeric",
+        "score": 0.801,
+        "signal": "r = +0.801 with final grade G3"
+      },
+      {
+        "feature": "failures",
+        "type": "numeric",
+        "score": 0.36,
+        "signal": "r = -0.360 with final grade G3"
+      },
+      {
+        "feature": "higher",
+        "type": "categorical",
+        "score": 0.19,
+        "signal": "no: 6.8 / yes: 10.61"
+      },
+      {
+        "feature": "studytime",
+        "type": "numeric",
+        "score": 0.098,
+        "signal": "r = +0.098 with final grade G3"
+      },
+      {
+        "feature": "internet",
+        "type": "categorical",
+        "score": 0.06,
+        "signal": "no: 9.41 / yes: 10.62"
+      },
+      {
+        "feature": "absences",
+        "type": "numeric",
+        "score": 0.034,
+        "signal": "r = +0.034 with final grade G3"
+      }
+    ]
+  },
   "models": {
     "Decision Tree": {
-      "MAE": 0.7220626419993507,
-      "RMSE": 1.0328616576737477,
-      "R2": 0.9496055073155902,
+      "MAE": 0.8258348857449458,
+      "RMSE": 1.1770773373670254,
+      "R2": 0.9345501338681859,
       "accuracy": 0.8987341772151899,
       "precision": 0.8214285714285714,
       "recall": 0.8846153846153846,
@@ -31,7 +239,7 @@
           23
         ]
       ],
-      "cv_MAE": 1.152728477389304,
+      "cv_MAE": 1.1249111884726506,
       "cv_F1": 0.8915752186083381,
       "points": [
         {
@@ -40,15 +248,15 @@
         },
         {
           "actual": 10.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 10.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 0.0,
-          "predicted": 1.75
+          "predicted": 4.0
         },
         {
           "actual": 6.0,
@@ -56,11 +264,11 @@
         },
         {
           "actual": 13.0,
-          "predicted": 13.0
+          "predicted": 12.636363636363637
         },
         {
           "actual": 15.0,
-          "predicted": 14.25
+          "predicted": 14.0
         },
         {
           "actual": 17.0,
@@ -68,7 +276,7 @@
         },
         {
           "actual": 8.0,
-          "predicted": 8.181818181818182
+          "predicted": 8.526315789473685
         },
         {
           "actual": 12.0,
@@ -76,15 +284,15 @@
         },
         {
           "actual": 15.0,
-          "predicted": 14.25
+          "predicted": 14.0
         },
         {
           "actual": 15.0,
-          "predicted": 15.125
+          "predicted": 15.333333333333334
         },
         {
           "actual": 16.0,
-          "predicted": 15.125
+          "predicted": 15.333333333333334
         },
         {
           "actual": 0.0,
@@ -96,23 +304,23 @@
         },
         {
           "actual": 14.0,
-          "predicted": 12.857142857142858
+          "predicted": 13.153846153846153
         },
         {
           "actual": 11.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 10.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 15.0,
-          "predicted": 15.125
+          "predicted": 15.333333333333334
         },
         {
           "actual": 15.0,
-          "predicted": 15.125
+          "predicted": 15.333333333333334
         },
         {
           "actual": 0.0,
@@ -120,35 +328,35 @@
         },
         {
           "actual": 13.0,
-          "predicted": 13.833333333333334
+          "predicted": 14.0
         },
         {
           "actual": 10.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 0.0,
-          "predicted": 4.6
+          "predicted": 4.0
         },
         {
           "actual": 10.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 11.0,
-          "predicted": 11.0
+          "predicted": 10.23076923076923
         },
         {
           "actual": 8.0,
-          "predicted": 9.0
+          "predicted": 8.526315789473685
         },
         {
           "actual": 9.0,
-          "predicted": 9.0
+          "predicted": 8.526315789473685
         },
         {
           "actual": 10.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 19.0,
@@ -156,15 +364,15 @@
         },
         {
           "actual": 14.0,
-          "predicted": 13.0
+          "predicted": 12.636363636363637
         },
         {
           "actual": 11.0,
-          "predicted": 10.916666666666666
+          "predicted": 10.68421052631579
         },
         {
           "actual": 13.0,
-          "predicted": 12.0
+          "predicted": 11.846153846153847
         },
         {
           "actual": 6.0,
@@ -188,23 +396,23 @@
         },
         {
           "actual": 10.0,
-          "predicted": 11.428571428571429
+          "predicted": 11.846153846153847
         },
         {
           "actual": 14.0,
-          "predicted": 14.25
+          "predicted": 14.0
         },
         {
           "actual": 9.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 10.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 11.0,
-          "predicted": 11.166666666666666
+          "predicted": 11.4
         },
         {
           "actual": 9.0,
@@ -212,7 +420,7 @@
         },
         {
           "actual": 0.0,
-          "predicted": 1.75
+          "predicted": 4.0
         },
         {
           "actual": 6.0,
@@ -220,35 +428,35 @@
         },
         {
           "actual": 8.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 15.0,
-          "predicted": 15.636363636363637
+          "predicted": 15.333333333333334
         },
         {
           "actual": 10.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 9.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 9.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 8.0,
-          "predicted": 7.75
+          "predicted": 9.1
         },
         {
           "actual": 14.0,
-          "predicted": 11.428571428571429
+          "predicted": 11.846153846153847
         },
         {
           "actual": 11.0,
-          "predicted": 10.285714285714286
+          "predicted": 10.68421052631579
         },
         {
           "actual": 0.0,
@@ -256,19 +464,19 @@
         },
         {
           "actual": 11.0,
-          "predicted": 12.0
+          "predicted": 11.846153846153847
         },
         {
           "actual": 11.0,
-          "predicted": 10.916666666666666
+          "predicted": 10.68421052631579
         },
         {
           "actual": 14.0,
-          "predicted": 14.25
+          "predicted": 14.0
         },
         {
           "actual": 15.0,
-          "predicted": 16.285714285714285
+          "predicted": 16.166666666666668
         },
         {
           "actual": 6.0,
@@ -276,19 +484,19 @@
         },
         {
           "actual": 13.0,
-          "predicted": 12.0
+          "predicted": 11.846153846153847
         },
         {
           "actual": 15.0,
-          "predicted": 14.25
+          "predicted": 14.0
         },
         {
           "actual": 15.0,
-          "predicted": 15.125
+          "predicted": 15.333333333333334
         },
         {
           "actual": 7.0,
-          "predicted": 8.181818181818182
+          "predicted": 8.526315789473685
         },
         {
           "actual": 20.0,
@@ -296,11 +504,11 @@
         },
         {
           "actual": 11.0,
-          "predicted": 12.0
+          "predicted": 11.846153846153847
         },
         {
           "actual": 11.0,
-          "predicted": 9.307692307692308
+          "predicted": 9.1
         },
         {
           "actual": 0.0,
@@ -312,39 +520,39 @@
         },
         {
           "actual": 9.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 11.0,
-          "predicted": 10.285714285714286
+          "predicted": 10.68421052631579
         },
         {
           "actual": 11.0,
-          "predicted": 10.047619047619047
+          "predicted": 10.23076923076923
         },
         {
           "actual": 8.0,
-          "predicted": 7.833333333333333
+          "predicted": 7.230769230769231
         },
         {
           "actual": 11.0,
-          "predicted": 12.0
+          "predicted": 11.846153846153847
         },
         {
           "actual": 15.0,
-          "predicted": 15.125
+          "predicted": 15.333333333333334
         },
         {
           "actual": 11.0,
-          "predicted": 11.75
+          "predicted": 11.4
         },
         {
           "actual": 14.0,
-          "predicted": 14.25
+          "predicted": 14.0
         },
         {
           "actual": 14.0,
-          "predicted": 13.833333333333334
+          "predicted": 14.0
         },
         {
           "actual": 7.0,
@@ -352,7 +560,10 @@
         }
       ],
       "params": {
-        "model__max_depth": 6
+        "model__max_depth": 5
+      },
+      "clf_params": {
+        "model__max_depth": 3
       }
     },
     "Random Forest": {
@@ -696,6 +907,9 @@
       ],
       "params": {
         "model__max_depth": 4
+      },
+      "clf_params": {
+        "model__max_depth": 8
       }
     },
     "XGBoost": {
@@ -706,7 +920,7 @@
       "precision": 0.8214285714285714,
       "recall": 0.8846153846153846,
       "F1": 0.8518518518518519,
-      "AUC": 0.9782293178519593,
+      "AUC": 0.97677793904209,
       "matrix": [
         [
           48,
@@ -718,7 +932,7 @@
         ]
       ],
       "cv_MAE": 1.0359649062156677,
-      "cv_F1": 0.8856902530298348,
+      "cv_F1": 0.886410323342148,
       "points": [
         {
           "actual": 0.0,
@@ -1039,6 +1253,9 @@
       ],
       "params": {
         "model__max_depth": 2
+      },
+      "clf_params": {
+        "model__max_depth": 3
       }
     }
   },
@@ -1046,22 +1263,22 @@
   "curve": [
     {
       "k": 2,
-      "inertia": 1261.441070151309,
+      "inertia": 1261.4410701513088,
       "silhouette": 0.24000523245600605
     },
     {
       "k": 3,
-      "inertia": 1037.917788540738,
+      "inertia": 1037.9177885407373,
       "silhouette": 0.23758884684952233
     },
     {
       "k": 4,
-      "inertia": 878.9337586829064,
+      "inertia": 878.9337586829057,
       "silhouette": 0.2560712277525463
     },
     {
       "k": 5,
-      "inertia": 752.5817323238936,
+      "inertia": 752.5817323238933,
       "silhouette": 0.26188601355285285
     }
   ],
@@ -1070,31 +1287,41 @@
       "id": 0,
       "count": 57,
       "mean_G2": 12.543859649122806,
-      "label": "Consistent builders"
+      "mean_absences": 4.3,
+      "mean_studytime": 3.37,
+      "label": "Consistent Performers"
     },
     {
       "id": 1,
       "count": 92,
       "mean_G2": 13.83695652173913,
-      "label": "Consistent builders"
+      "mean_absences": 2.8,
+      "mean_studytime": 1.63,
+      "label": "High Achievers"
     },
     {
       "id": 2,
       "count": 25,
       "mean_G2": 6.28,
-      "label": "Needs support"
+      "mean_absences": 5.9,
+      "mean_studytime": 1.52,
+      "label": "High-Risk Support"
     },
     {
       "id": 3,
       "count": 99,
       "mean_G2": 7.898989898989899,
-      "label": "Needs support"
+      "mean_absences": 3.3,
+      "mean_studytime": 1.8,
+      "label": "Needs Attention"
     },
     {
       "id": 4,
       "count": 43,
       "mean_G2": 10.627906976744185,
-      "label": "Consistent builders"
+      "mean_absences": 19.0,
+      "mean_studytime": 1.74,
+      "label": "Steady Builders"
     }
   ],
   "scatter": [
@@ -2679,7 +2906,7 @@
       "cluster": 1
     }
   ],
-  "rules": "|--- numeric__G2 <= -0.06\n|   |--- numeric__G2 <= -1.12\n|   |   |--- numeric__absences <= -0.63\n|   |   |   |--- value: [0.00]\n|   |   |--- numeric__absences >  -0.63\n|   |   |   |--- numeric__G2 <= -1.38\n|   |   |   |   |--- value: [5.29]\n|   |   |   |--- numeric__G2 >  -1.38\n|   |   |   |   |--- value: [6.00]\n|   |--- numeric__G2 >  -1.12\n|   |   |--- numeric__absences <= -0.63\n|   |   |   |--- numeric__studytime <= -0.61\n|   |   |   |   |--- value: [9.14]\n|   |   |   |--- numeric__studytime >  -0.61\n|   |   |   |   |--- numeric__G2 <= -0.32\n|   |   |   |   |   |--- numeric__failures <= 0.22\n|   |   |   |   |   |   |--- value: [4.60]\n|   |   |   |   |   |--- numeric__failures >  0.22\n|   |   |   |   |   |   |--- value: [1.75]\n|   |   |   |   |--- numeric__G2 >  -0.32\n|   |   |   |   |   |--- value: [7.57]\n|   |   |--- numeric__absences >  -0.63\n|   |   |   |--- numeric__G2 <= -0.59\n|   |   |   |   |--- numeric__G2 <= -0.85\n|   |   |   |   |   |--- numeric__failures <= 0.22\n|   |   |   |   |   |   |--- value: [6.71]\n|   |   |   |   |   |--- numeric__failures >  0.22\n|   |   |   |   |   |   |--- value: [7.83]\n|   |   |   |   |--- numeric__G2 >  -0.85\n|   |   |   |   |   |--- numeric__absences <= 0.17\n|   |   |   |   |   |   |--- value: [9.00]\n|   |   |   |   |   |--- numeric__absences >  0.17\n|   |   |   |   |   |   |--- value: [8.18]\n|   |   |   |--- numeric__G2 >  -0.59\n|   |   |   |   |--- numeric__G2 <= -0.32\n|   |   |   |   |   |--- numeric__G1 <= -1.02\n|   |   |   |   |   |   |--- value: [7.75]\n|   |   |   |   |   |--- numeric__G1 >  -1.02\n|   |   |   |   |   |   |--- value: [9.31]\n|   |   |   |   |--- numeric__G2 >  -0.32\n|   |   |   |   |   |--- numeric__G1 <= 0.18\n|   |   |   |   |   |   |--- value: [10.05]\n|   |   |   |   |   |--- numeric__G1 >  0.18\n|   |   |   |   |   |   |--- value: [11.00]\n|--- numeric__G2 >  -0.06\n|   |--- numeric__G2 <= 0.74\n|   |   |--- numeric__G2 <= 0.48\n|   |   |   |--- numeric__G2 <= 0.21\n|   |   |   |   |--- numeric__G1 <= 0.18\n|   |   |   |   |   |--- numeric__absences <= -0.36\n|   |   |   |   |   |   |--- value: [10.92]\n|   |   |   |   |   |--- numeric__absences >  -0.36\n|   |   |   |   |   |   |--- value: [10.29]\n|   |   |   |   |--- numeric__G1 >  0.18\n|   |   |   |   |   |--- numeric__absences <= 0.51\n|   |   |   |   |   |   |--- value: [11.17]\n|   |   |   |   |   |--- numeric__absences >  0.51\n|   |   |   |   |   |   |--- value: [11.75]\n|   |   |   |--- numeric__G2 >  0.21\n|   |   |   |   |--- category__internet_no <= 0.50\n|   |   |   |   |   |--- numeric__absences <= -0.43\n|   |   |   |   |   |   |--- value: [11.43]\n|   |   |   |   |   |--- numeric__absences >  -0.43\n|   |   |   |   |   |   |--- value: [12.00]\n|   |   |   |   |--- category__internet_no >  0.50\n|   |   |   |   |   |--- value: [12.50]\n|   |   |--- numeric__G2 >  0.48\n|   |   |   |--- numeric__studytime <= 0.60\n|   |   |   |   |--- numeric__absences <= -0.36\n|   |   |   |   |   |--- numeric__G1 <= 0.48\n|   |   |   |   |   |   |--- value: [13.00]\n|   |   |   |   |   |--- numeric__G1 >  0.48\n|   |   |   |   |   |   |--- value: [12.43]\n|   |   |   |   |--- numeric__absences >  -0.36\n|   |   |   |   |   |--- numeric__G1 <= 0.48\n|   |   |   |   |   |   |--- value: [12.86]\n|   |   |   |   |   |--- numeric__G1 >  0.48\n|   |   |   |   |   |   |--- value: [13.50]\n|   |   |   |--- numeric__studytime >  0.60\n|   |   |   |   |--- numeric__absences <= 0.11\n|   |   |   |   |   |--- value: [13.60]\n|   |   |   |   |--- numeric__absences >  0.11\n|   |   |   |   |   |--- value: [13.50]\n|   |--- numeric__G2 >  0.74\n|   |   |--- numeric__G2 <= 1.54\n|   |   |   |--- numeric__G2 <= 1.01\n|   |   |   |   |--- numeric__absences <= -0.63\n|   |   |   |   |   |--- value: [14.50]\n|   |   |   |   |--- numeric__absences >  -0.63\n|   |   |   |   |   |--- numeric__studytime <= 0.60\n|   |   |   |   |   |   |--- value: [13.83]\n|   |   |   |   |   |--- numeric__studytime >  0.60\n|   |   |   |   |   |   |--- value: [14.25]\n|   |   |   |--- numeric__G2 >  1.01\n|   |   |   |   |--- numeric__G2 <= 1.27\n|   |   |   |   |   |--- numeric__absences <= -0.43\n|   |   |   |   |   |   |--- value: [15.12]\n|   |   |   |   |   |--- numeric__absences >  -0.43\n|   |   |   |   |   |   |--- value: [15.64]\n|   |   |   |   |--- numeric__G2 >  1.27\n|   |   |   |   |   |--- numeric__absences <= -0.63\n|   |   |   |   |   |   |--- value: [16.00]\n|   |   |   |   |   |--- numeric__absences >  -0.63\n|   |   |   |   |   |   |--- value: [16.29]\n|   |   |--- numeric__G2 >  1.54\n|   |   |   |--- numeric__G2 <= 1.80\n|   |   |   |   |--- value: [17.50]\n|   |   |   |--- numeric__G2 >  1.80\n|   |   |   |   |--- numeric__absences <= 0.17\n|   |   |   |   |   |--- value: [18.38]\n|   |   |   |   |--- numeric__absences >  0.17\n|   |   |   |   |   |--- value: [18.25]\n",
+  "rules": "|--- numeric__G2 <= -0.06\n|   |--- numeric__G2 <= -1.12\n|   |   |--- numeric__absences <= -0.63\n|   |   |   |--- value: [0.00]\n|   |   |--- numeric__absences >  -0.63\n|   |   |   |--- numeric__G2 <= -1.38\n|   |   |   |   |--- value: [5.29]\n|   |   |   |--- numeric__G2 >  -1.38\n|   |   |   |   |--- value: [6.00]\n|   |--- numeric__G2 >  -1.12\n|   |   |--- numeric__absences <= -0.63\n|   |   |   |--- numeric__studytime <= -0.61\n|   |   |   |   |--- value: [9.14]\n|   |   |   |--- numeric__studytime >  -0.61\n|   |   |   |   |--- numeric__G2 <= -0.32\n|   |   |   |   |   |--- value: [4.00]\n|   |   |   |   |--- numeric__G2 >  -0.32\n|   |   |   |   |   |--- value: [7.57]\n|   |   |--- numeric__absences >  -0.63\n|   |   |   |--- numeric__G2 <= -0.59\n|   |   |   |   |--- numeric__G2 <= -0.85\n|   |   |   |   |   |--- value: [7.23]\n|   |   |   |   |--- numeric__G2 >  -0.85\n|   |   |   |   |   |--- value: [8.53]\n|   |   |   |--- numeric__G2 >  -0.59\n|   |   |   |   |--- numeric__G2 <= -0.32\n|   |   |   |   |   |--- value: [9.10]\n|   |   |   |   |--- numeric__G2 >  -0.32\n|   |   |   |   |   |--- value: [10.23]\n|--- numeric__G2 >  -0.06\n|   |--- numeric__G2 <= 0.74\n|   |   |--- numeric__G2 <= 0.48\n|   |   |   |--- numeric__G2 <= 0.21\n|   |   |   |   |--- numeric__G1 <= 0.18\n|   |   |   |   |   |--- value: [10.68]\n|   |   |   |   |--- numeric__G1 >  0.18\n|   |   |   |   |   |--- value: [11.40]\n|   |   |   |--- numeric__G2 >  0.21\n|   |   |   |   |--- category__internet_no <= 0.50\n|   |   |   |   |   |--- value: [11.85]\n|   |   |   |   |--- category__internet_no >  0.50\n|   |   |   |   |   |--- value: [12.50]\n|   |   |--- numeric__G2 >  0.48\n|   |   |   |--- numeric__studytime <= 0.60\n|   |   |   |   |--- numeric__absences <= -0.36\n|   |   |   |   |   |--- value: [12.64]\n|   |   |   |   |--- numeric__absences >  -0.36\n|   |   |   |   |   |--- value: [13.15]\n|   |   |   |--- numeric__studytime >  0.60\n|   |   |   |   |--- numeric__G1 <= 0.78\n|   |   |   |   |   |--- value: [13.60]\n|   |   |   |   |--- numeric__G1 >  0.78\n|   |   |   |   |   |--- value: [13.50]\n|   |--- numeric__G2 >  0.74\n|   |   |--- numeric__G2 <= 1.54\n|   |   |   |--- numeric__G2 <= 1.01\n|   |   |   |   |--- numeric__absences <= -0.63\n|   |   |   |   |   |--- value: [14.50]\n|   |   |   |   |--- numeric__absences >  -0.63\n|   |   |   |   |   |--- value: [14.00]\n|   |   |   |--- numeric__G2 >  1.01\n|   |   |   |   |--- numeric__G2 <= 1.27\n|   |   |   |   |   |--- value: [15.33]\n|   |   |   |   |--- numeric__G2 >  1.27\n|   |   |   |   |   |--- value: [16.17]\n|   |   |--- numeric__G2 >  1.54\n|   |   |   |--- numeric__G2 <= 1.80\n|   |   |   |   |--- value: [17.50]\n|   |   |   |--- numeric__G2 >  1.80\n|   |   |   |   |--- numeric__absences <= 0.17\n|   |   |   |   |   |--- value: [18.38]\n|   |   |   |   |--- numeric__absences >  0.17\n|   |   |   |   |   |--- value: [18.25]\n",
   "importance": {
     "numeric__G1": 0.004917941256737716,
     "numeric__G2": 0.8726507498142291,

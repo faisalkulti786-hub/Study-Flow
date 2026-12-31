@@ -3,12 +3,16 @@
     "id": 0,
     "count": 226,
     "mean_G2": 9.31858407079646,
-    "label": "Needs support"
+    "mean_absences": 5.4,
+    "mean_studytime": 1.51,
+    "label": "Needs Support"
   },
   {
     "id": 1,
     "count": 293,
     "mean_G2": 13.283276450511945,
-    "label": "Consistent builders"
+    "mean_absences": 2.5,
+    "mean_studytime": 2.22,
+    "label": "On-Track Performers"
   }
 ]

@@ -11,6 +11,214 @@
     "higher",
     "internet"
   ],
+  "source_schema": "UCI Student Performance schema",
+  "column_mapping": {
+    "G1": "G1",
+    "G2": "G2",
+    "studytime": "studytime",
+    "failures": "failures",
+    "absences": "absences",
+    "higher": "higher",
+    "internet": "internet",
+    "G3": "G3"
+  },
+  "eda": {
+    "rows": 649,
+    "features": [
+      "G1",
+      "G2",
+      "studytime",
+      "failures",
+      "absences",
+      "higher",
+      "internet"
+    ],
+    "source_schema": "UCI Student Performance schema",
+    "column_mapping": {
+      "G1": "G1",
+      "G2": "G2",
+      "studytime": "studytime",
+      "failures": "failures",
+      "absences": "absences",
+      "higher": "higher",
+      "internet": "internet",
+      "G3": "G3"
+    },
+    "missing_total": 0,
+    "risk_balance": {
+      "at_risk_count": 100,
+      "on_track_count": 549,
+      "at_risk_pct": 15.4
+    },
+    "numeric_stats": [
+      {
+        "feature": "G1",
+        "missing": 0,
+        "mean": 11.4,
+        "std": 2.75,
+        "min": 0.0,
+        "median": 11.0,
+        "max": 19.0,
+        "corr_with_G3": 0.826
+      },
+      {
+        "feature": "G2",
+        "missing": 0,
+        "mean": 11.57,
+        "std": 2.91,
+        "min": 0.0,
+        "median": 11.0,
+        "max": 19.0,
+        "corr_with_G3": 0.919
+      },
+      {
+        "feature": "studytime",
+        "missing": 0,
+        "mean": 1.93,
+        "std": 0.83,
+        "min": 1.0,
+        "median": 2.0,
+        "max": 4.0,
+        "corr_with_G3": 0.25
+      },
+      {
+        "feature": "failures",
+        "missing": 0,
+        "mean": 0.22,
+        "std": 0.59,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 3.0,
+        "corr_with_G3": -0.393
+      },
+      {
+        "feature": "absences",
+        "missing": 0,
+        "mean": 3.66,
+        "std": 4.64,
+        "min": 0.0,
+        "median": 2.0,
+        "max": 32.0,
+        "corr_with_G3": -0.091
+      },
+      {
+        "feature": "G3",
+        "missing": 0,
+        "mean": 11.91,
+        "std": 3.23,
+        "min": 0.0,
+        "median": 12.0,
+        "max": 19.0,
+        "corr_with_G3": 1.0
+      }
+    ],
+    "grade_distribution": [
+      {
+        "bucket": "0\u20134",
+        "G1": 3,
+        "G2": 7,
+        "G3": 16
+      },
+      {
+        "bucket": "5\u20139 (At Risk)",
+        "G1": 154,
+        "G2": 138,
+        "G3": 84
+      },
+      {
+        "bucket": "10\u201313",
+        "G1": 340,
+        "G2": 352,
+        "G3": 355
+      },
+      {
+        "bucket": "14\u201316",
+        "G1": 128,
+        "G2": 117,
+        "G3": 148
+      },
+      {
+        "bucket": "17\u201320",
+        "G1": 24,
+        "G2": 35,
+        "G3": 46
+      }
+    ],
+    "categorical_breakdown": {
+      "higher": [
+        {
+          "value": "no",
+          "count": 69,
+          "mean_G3": 8.8,
+          "risk_rate": 47.8
+        },
+        {
+          "value": "yes",
+          "count": 580,
+          "mean_G3": 12.28,
+          "risk_rate": 11.6
+        }
+      ],
+      "internet": [
+        {
+          "value": "no",
+          "count": 151,
+          "mean_G3": 11.03,
+          "risk_rate": 21.2
+        },
+        {
+          "value": "yes",
+          "count": 498,
+          "mean_G3": 12.17,
+          "risk_rate": 13.7
+        }
+      ]
+    },
+    "feature_selection": [
+      {
+        "feature": "G2",
+        "type": "numeric",
+        "score": 0.919,
+        "signal": "r = +0.919 with final grade G3"
+      },
+      {
+        "feature": "G1",
+        "type": "numeric",
+        "score": 0.826,
+        "signal": "r = +0.826 with final grade G3"
+      },
+      {
+        "feature": "failures",
+        "type": "numeric",
+        "score": 0.393,
+        "signal": "r = -0.393 with final grade G3"
+      },
+      {
+        "feature": "studytime",
+        "type": "numeric",
+        "score": 0.25,
+        "signal": "r = +0.250 with final grade G3"
+      },
+      {
+        "feature": "higher",
+        "type": "categorical",
+        "score": 0.174,
+        "signal": "no: 8.8 / yes: 12.28"
+      },
+      {
+        "feature": "absences",
+        "type": "numeric",
+        "score": 0.091,
+        "signal": "r = -0.091 with final grade G3"
+      },
+      {
+        "feature": "internet",
+        "type": "categorical",
+        "score": 0.057,
+        "signal": "no: 11.03 / yes: 12.17"
+      }
+    ]
+  },
   "models": {
     "Decision Tree": {
       "MAE": 0.9716405728551611,
@@ -556,6 +764,9 @@
         }
       ],
       "params": {
+        "model__max_depth": 3
+      },
+      "clf_params": {
         "model__max_depth": 3
       }
     },
@@ -1104,6 +1315,9 @@
       ],
       "params": {
         "model__max_depth": 4
+      },
+      "clf_params": {
+        "model__max_depth": 8
       }
     },
     "XGBoost": {
@@ -1651,6 +1865,9 @@
       ],
       "params": {
         "model__max_depth": 2
+      },
+      "clf_params": {
+        "model__max_depth": 2
       }
     }
   },
@@ -1658,22 +1875,22 @@
   "curve": [
     {
       "k": 2,
-      "inertia": 2113.412715739098,
+      "inertia": 2113.4127157390994,
       "silhouette": 0.2551402469612035
     },
     {
       "k": 3,
-      "inertia": 1740.52044277169,
+      "inertia": 1740.5204427716903,
       "silhouette": 0.2266959833003734
     },
     {
       "k": 4,
-      "inertia": 1509.306349031406,
+      "inertia": 1509.3063490314046,
       "silhouette": 0.23252004763524617
     },
     {
       "k": 5,
-      "inertia": 1324.7558550124243,
+      "inertia": 1324.7558550124231,
       "silhouette": 0.22437832785956316
     }
   ],
@@ -1682,13 +1899,17 @@
       "id": 0,
       "count": 226,
       "mean_G2": 9.31858407079646,
-      "label": "Needs support"
+      "mean_absences": 5.4,
+      "mean_studytime": 1.51,
+      "label": "Needs Support"
     },
     {
       "id": 1,
       "count": 293,
       "mean_G2": 13.283276450511945,
-      "label": "Consistent builders"
+      "mean_absences": 2.5,
+      "mean_studytime": 2.22,
+      "label": "On-Track Performers"
     }
   ],
   "scatter": [

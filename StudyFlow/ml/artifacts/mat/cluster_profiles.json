@@ -3,30 +3,40 @@
     "id": 0,
     "count": 57,
     "mean_G2": 12.543859649122806,
-    "label": "Consistent builders"
+    "mean_absences": 4.3,
+    "mean_studytime": 3.37,
+    "label": "Consistent Performers"
   },
   {
     "id": 1,
     "count": 92,
     "mean_G2": 13.83695652173913,
-    "label": "Consistent builders"
+    "mean_absences": 2.8,
+    "mean_studytime": 1.63,
+    "label": "High Achievers"
   },
   {
     "id": 2,
     "count": 25,
     "mean_G2": 6.28,
-    "label": "Needs support"
+    "mean_absences": 5.9,
+    "mean_studytime": 1.52,
+    "label": "High-Risk Support"
   },
   {
     "id": 3,
     "count": 99,
     "mean_G2": 7.898989898989899,
-    "label": "Needs support"
+    "mean_absences": 3.3,
+    "mean_studytime": 1.8,
+    "label": "Needs Attention"
   },
   {
     "id": 4,
     "count": 43,
     "mean_G2": 10.627906976744185,
-    "label": "Consistent builders"
+    "mean_absences": 19.0,
+    "mean_studytime": 1.74,
+    "label": "Steady Builders"
   }
 ]

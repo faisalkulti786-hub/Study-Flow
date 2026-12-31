@@ -5,7 +5,7 @@ __pycache__/
 *.db.secret
 *.db-wal
 *.db-shm
-ml/artifacts/custom/
+StudyFlow/ml/artifacts/custom/
 .DS_Store
 
 # Local private student data and credentials
@@ -14,4 +14,5 @@ ml/artifacts/custom/
 *.sqlite3
 .env
 .env.*
+!.env.example
 StudyFlow/ml/data/upload-*.csv

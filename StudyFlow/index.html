@@ -15,18 +15,18 @@
       <div class="brand"><span class="mark">S</span> StudyFlow</div>
       <div class="eyebrow">LEARNING INTELLIGENCE</div>
       <h1>Find your<br><em>next step.</em></h1>
-      <p>Understand academic progress, explore real model predictions and make the next study session count.</p>
+      <p>Predict academic performance, detect weak subjects early, explore K-Means learning profiles and follow personalized 7-day study plans.</p>
       <div class="actions">
         <button data-demo="student" class="primary">Try student demo →</button>
         <button data-demo="mentor">Try mentor demo</button>
       </div>
-      <div class="signal"><span class="dot"></span> UCI-trained models · {{ 'fictional sample data' if public_demo else 'private local workspace' }}</div>
+      <div class="signal"><span class="dot"></span> UCI &amp; Kaggle ML pipeline · {{ 'fictional sample data' if public_demo else 'private encrypted workspace' }}</div>
     </div>
     <div class="auth card">
       {% if public_demo %}
       <h2>Explore StudyFlow</h2>
       <p>Choose the student demo for an individual dashboard or the mentor demo to explore a sample cohort.</p>
-      <p class="muted">Both demos use fictional learner records. Try a focus session, generate a prediction, or explore a sample study plan.</p>
+      <p class="muted">Both demos use fictional learner records. Try a focus session, generate a prediction, inspect EDA &amp; Model Lab, or explore a personalized study plan.</p>
       {% else %}
       <h2 id="authTitle">Welcome back</h2>
       <p class="muted">Sign in to your study workspace.</p>
@@ -34,9 +34,17 @@
         <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
         <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
         <div id="registerFields" hidden>
-          <label>Name<input name="name"></label>
-          <label>Role<select name="role"><option>student</option><option>mentor</option></select></label>
-          <label>Mentor setup code (printed in Terminal)<input name="setup_code"></label>
+          <label>Name<input name="name" placeholder="Full name"></label>
+          <label>Role<select name="role" id="regRole"><option value="student">student</option><option value="mentor">mentor</option></select></label>
+          <div id="studentRegFields" class="fieldgrid" style="margin-top:10px">
+            <label>Program<input name="program" placeholder="B.Tech CSE"></label>
+            <label>Semester<input name="semester" placeholder="5"></label>
+            <label>Attendance %<input name="attendance_pct" type="number" min="0" max="100" value="90"></label>
+            <label>Study hrs / wk<input name="study_hours_per_week" type="number" min="0" max="168" step=".5" value="4"></label>
+            <label>Next exam date<input name="exam_date" type="date"></label>
+            <label>Past failures<input name="past_failures" type="number" min="0" max="3" value="0"></label>
+          </div>
+          <label id="mentorCodeWrap" hidden style="margin-top:10px">Mentor setup code (printed in Terminal)<input name="setup_code"></label>
         </div>
         <button class="primary wide" id="authSubmit">Sign in</button>
       </form>
@@ -65,7 +73,7 @@
         </div>
       </header>
       <div id="content"></div>
-      <footer>StudyFlow · UCI Student Performance, Paulo Cortez (2008), <a href="https://doi.org/10.24432/C5TG7T" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · {{ 'Public demo' if public_demo else 'Local educational prototype' }}</footer>
+      <footer>StudyFlow Pro · UCI Student Performance, Paulo Cortez (2008), <a href="https://doi.org/10.24432/C5TG7T" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · {{ 'Public demo' if public_demo else 'Predict → Cluster → Recommend → Alert' }}</footer>
     </main>
   </div>
   <dialog id="modal">
